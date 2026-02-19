@@ -87,7 +87,7 @@ public class ChessUI extends JFrame implements ActionListener {
 			Constants.BUTTON_HEIGHT
 		);
 		
-		this.getContentPane().add(button);
+		//this.getContentPane().add(button);
 		
 		this.getContentPane().validate();
 		this.getContentPane().repaint();

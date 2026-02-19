@@ -331,6 +331,8 @@ public class Board {
 			move = MoveType.EN_PASSANT;
 		}
 		
+		System.out.println("Move Type: " + move);
+		
 		if(move == MoveType.NORMAL && this.isEmpty(positionTo)) {
 			board[fRow][fCol] = null;
 			board[tRow][tCol] = fPiece;
@@ -399,6 +401,8 @@ public class Board {
 			return false;
 		}
 		
+		fPiece.move(positionTo);
+		
 		// Promotion
 		if(fPiece.type == PieceType.PAWN) {
 			Pawn pawn = (Pawn) fPiece;
@@ -411,8 +415,6 @@ public class Board {
 				this.changePieceInArray(pawn, piece);
 			}
 		}
-		
-		fPiece.move(positionTo);
 
 		if(tPiece != null) {
 			System.out.println(fPiece.getName() + " captured the " + tPiece.getName());
